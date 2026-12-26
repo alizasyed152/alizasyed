@@ -1,0 +1,65 @@
+:root{color-scheme:light;--bg:#f5f6f4;--card:#fff;--ink:#1c2630;--muted:#5b6670;--line:#d5dad8;--accent:#0f6b68;--on:#fff;--mark:#e2eeeb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141b21;--card:#1c252d;--ink:#e8ecea;--muted:#a7b1b8;--line:#35424c;--accent:#6cc5bd;--on:#10201f;--mark:#233b3c}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 Manrope,system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,.big{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(2.4rem,5.5vw,4.3rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+h3{font-size:1.3rem}
+mark{background:var(--mark);color:inherit;border-bottom:1px dashed var(--accent);padding:0 .2em}
+header,main,footer{max-width:70rem;margin:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:1rem}
+.brand{font:500 1.35rem Fraunces,Georgia,serif;text-decoration:none}
+nav{display:flex;gap:1.75rem}
+nav a{text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s}
+nav a:hover,nav a.active{border-color:var(--accent)}
+#menu{display:none;background:none;color:inherit;border:1px solid var(--line);padding:.4rem .9rem;border-radius:4px;font:inherit}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;z-index:9;background:var(--card);padding:.5rem}
+section{padding-block:clamp(4rem,10vw,7.5rem);border-top:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:4rem;align-items:center;border:0}
+.lead{margin-top:1.5rem;max-width:34rem;color:var(--muted);font-size:1.15rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border:1px solid var(--accent);padding:.75rem 1.4rem;border-radius:4px;text-decoration:none;font-weight:700;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.ghost{background:none;color:var(--accent)}
+.flow p{color:var(--muted);margin-bottom:1.5rem}
+.flow ol{list-style:none}
+.flow li{position:relative;padding:0 0 1.6rem 2rem}
+.flow li::before{content:"";position:absolute;left:0;top:.45rem;width:.8rem;height:.8rem;border:2px solid var(--accent);border-radius:50%;background:var(--bg)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:.37rem;top:1.25rem;bottom:-.45rem;width:2px;background:var(--accent);transform-origin:top;animation:draw .5s both}
+.flow li:nth-child(2)::after{animation-delay:.4s}
+.flow li:nth-child(3)::after{animation-delay:.8s}
+.flow b,.flow span{display:block}
+.flow span{color:var(--muted);font-size:.95rem}
+@keyframes draw{from{transform:scaleY(0)}}
+.split{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+.split p+p{margin-top:1rem}
+.big{font-size:1.6rem}
+.timeline article{border-left:2px solid var(--line);padding:0 0 2.5rem 1.5rem}
+.timeline h3{margin-bottom:.4rem}
+.project{display:grid;grid-template-columns:1fr 2fr;gap:3rem;padding-block:2.5rem;border-bottom:1px solid var(--line)}
+#projects h2{margin-bottom:1.5rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.5rem;margin-top:1.2rem}
+dt{font-weight:700;color:var(--accent)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.skills ul,.contact ul{list-style:none}
+.skills li{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.contact>*+*{margin-top:1.5rem}
+.contact p{max-width:36rem}
+footer{padding-block:2rem;border-top:1px solid var(--line);color:var(--muted)}
+.js .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.js .reveal.show{opacity:1;transform:none}
+@media (max-width:760px){
+.hero,.split,.project,.skills{grid-template-columns:1fr;gap:2rem}
+.js #menu{display:block}
+.js nav{display:none}
+.js nav.open{display:flex}
+nav{flex-direction:column;width:100%;gap:.8rem;padding-top:1rem}
+header:not(:has(#menu[aria-expanded="true"])){flex-wrap:wrap}
+}
+@media (max-width:760px){html:not(.js) header{position:static}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
